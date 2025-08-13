@@ -1,0 +1,111 @@
+/* Resetando margens e preenchimentos padrões */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(135deg, #2e3b4e, #035f1e); /* Gradiente suave para fundo */
+  color: #ffffff; /* Cor do texto */
+  text-align: center; /* Alinha o conteúdo ao centro */
+  padding: 50px 20px; /* Mais padding para dar maior altura */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: 0 -6px 15px rgba(0, 0, 0, 0.15); /* Sombra mais suave e forte */
+  position: relative;
+  height: auto; /* Garante que o footer tenha altura ajustável */
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.1);
+  z-index: -1;
+}
+
+.footer p {
+  font-size: 1.2em; /* Aumenta o tamanho da fonte */
+  color: #ddd; /* Texto mais suave para os direitos autorais */
+  margin-bottom: 25px; /* Mais espaçamento entre o texto e os links */
+  font-weight: 400;
+}
+
+.footer ul {
+  list-style: none;
+  display: flex;
+  justify-content: center; /* Centraliza os links */
+  gap: 30px; /* Aumenta o espaçamento entre os links */
+  margin-top: 20px;
+}
+
+.footer li {
+  display: inline;
+}
+
+.footer a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 1.4em; /* Aumenta o tamanho da fonte dos links */
+  font-weight: 500;
+  position: relative;
+  padding: 8px;
+  transition: all 0.3s ease;
+}
+
+.footer a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #646cff; /* Cor da linha */
+  transition: width 0.3s ease;
+}
+
+.footer a:hover {
+  color: #f9f9f9; /* Cor do link ao passar o mouse */
+}
+
+.footer a:hover::after {
+  width: 100%;
+}
+
+.footer .social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 25px; /* Espaçamento entre os ícones */
+  margin-top: 30px; /* Espaço maior acima dos ícones */
+}
+
+.footer .social-icons a {
+  font-size: 2em; /* Ícones maiores */
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+.footer .social-icons a:hover {
+  color: #646cff; /* Cor ao passar o mouse nos ícones */
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .footer ul {
+    flex-direction: column; /* Empilha os links verticalmente em telas menores */
+    gap: 15px;
+  }
+
+  .footer .social-icons {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .footer p {
+    font-size: 1.1em;
+  }
+}
